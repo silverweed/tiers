@@ -1,6 +1,16 @@
-### Offline Tierlist Maker
+# Offline Tierlist Maker
 
 This is a simple webpage that allows creating custom "[Tierlists](https://knowyourmeme.com/memes/tier-lists)".
+
+## Installation
+
+* clone this repo
+
+```git clone git@github.com:ryechus/tiers.git```
+
+* open index.html in browser
+
+``````
 
 I was looking for a decent app that would allow me to do that offline without uploading my images to a server or requiring an account, but I couldn't find any, so I made one myself.
 
