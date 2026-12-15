@@ -1,16 +1,130 @@
 ---
+import { Image } from "astro:assets";
+import exportIcon from "@images/export.png";
+import githubImage from "@images/github.svg";
+import importIcon from "@images/import.png";
+import plusIcon from "@images/plus.png";
+import resetIcon from "@images/reset.png";
+import toggleLayoutIcon from "@images/toggle_layout.png";
+import trashBinOpenIcon from "@images/trash_bin_open.png";
+import trashBin from "@images/trash_bin.png";
+
+import "@styles/tiers.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" lang="en" />
+    <title>Offline TierMaker</title>
+    <link rel="stylesheet" href="tiers.css" />
+  </head>
+  <body>
+    <div class="title">
+      <label class="title-label" for="title-input">
+        My TierList
+      </label>
+      <input type="text" id="title-input" />
+    </div>
+    <a href="https://github.com/silverweed/tiers" class="gh-link">
+      <img src={githubImage.src} class="gh-logo" title="GitHub" />
+    </a>
+    <section class="main-content">
+      <div class="tierlist"></div>
+      <div class="toggleable-container">
+        <div class="bottom-container">
+          <div class="buttons-container">
+            <div class="button">
+              <label for="load-img-input">
+                <Image src={plusIcon} alt="plus icon" />
+                <!-- <img src={plusIcon.src} title="Add images" /> -->
+              </label>
+              <input
+                id="load-img-input"
+                type="file"
+                accept="image/*"
+                multiple
+              />
+            </div>
+            <div class="button">
+              <label for="reset-list-input">
+                <Image src={resetIcon} alt="reset icon" />
+                <!-- <img src="reset.png" title="Reset list" /> -->
+              </label>
+              <input id="reset-list-input" type="button" />
+            </div>
+            <div class="button">
+              <label for="export-input">
+                <Image src={exportIcon} alt="export icon" />
+                <!-- <img src="export.png" title="Export" /> -->
+              </label>
+              <input id="export-input" type="button" />
+            </div>
+            <div class="button">
+              <label for="import-input">
+                <Image src={importIcon} alt="import icon" />
+                <!-- <img src="import.png" title="Import" /> -->
+              </label>
+              <input id="import-input" type="file" accept=".json" multiple />
+            </div>
+          </div>
+          <section class="images"></section>
+        </div>
+        <p class="hint">
+          Hint: you can paste an image into this page to have it show up in the
+          image list.
+        </p>
+      </div>
+    </section>
+    <div class="top-container">
+      <!-- <Image
+        id="trash"
+        src={trashBin}
+        alt="delete image (drage it over here>"
+      /> -->
+      <img
+        id="trash"
+        src={trashBin.src}
+        title="Delete image (drag it over here)"
+      />
+      <div class="button">
+        <label for="toggle-layout">
+          <Image src={toggleLayoutIcon} alt="toggle layout icon" />
+          <!-- <img src="toggle_layout.png" title="Toggle Layout" /> -->
+        </label>
+        <input id="toggle-layout" type="button" />
+      </div>
+    </div>
+
+    <!-- Image enlargement modal -->
+    <div
+      id="imageModal"
+      class="image-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged image"
+    >
+      <button
+        id="closeModal"
+        class="close-modal"
+        aria-label="Close enlarged image"
+      >
+        &times;
+      </button>
+      <img id="modalImage" src="" alt="" />
+      <div class="title" id="modalCaption">
+        <label
+          class="title-label"
+          id="modalCaptionLabel"
+          for="modalCaptionInput"
+        >
+          (untitled)
+        </label>
+        <input type="text" id="modalCaptionInput" />
+      </div>
+    </div>
+  </body>
 </html>
+<script>
+  import "../scripts/tiers.js";
+</script>

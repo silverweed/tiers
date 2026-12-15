@@ -1,5 +1,20 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "extends": "astro/tsconfigs/base",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "paths": {
+      "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@data/*": ["./src/data/*"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@images/*": ["./src/images/*"],
+      "@config": ["./src/config.ts"],
+      "@svelte": ["./src/svelte/src/*"],
+      "@data": ["./src/data/*"],
+      "@scripts": ["./src/scripts/*"]
+    }
+  }
 }
